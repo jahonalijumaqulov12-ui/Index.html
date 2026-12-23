@@ -1,5 +1,4 @@
 # Index.html
-Index.html1
 <html lang="uz"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BMW M5 F90 | Ultra M Power</title>
 <style>
