@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BMW Universe | Premium Model Gallery</title>
+<style>
+:root{--bg:#070a10;--panel:#101722;--blue:#168bff;--text:#f4f7fb;--muted:#9ba9ba}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(circle at top,#142338 0,#070a10 48%);color:var(--text);font-family:Arial,Helvetica,sans-serif;overflow-x:hidden}
+header{position:sticky;top:0;z-index:10;background:#070a10e8;backdrop-filter:blur(14px);border-bottom:1px solid #ffffff16}
+.nav{max-width:1200px;margin:auto;padding:15px 20px;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.logo{font-weight:900;letter-spacing:2px;font-size:21px;color:#fff}.logo span{color:var(--blue)}
+nav{display:flex;gap:16px;flex:1;flex-wrap:wrap}nav a{color:#c8d2df;text-decoration:none;font-size:13px}nav a:hover{color:#48a5ff}
+.hero{max-width:1200px;margin:auto;padding:65px 20px 35px;display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center}
+.tag{color:#48a5ff;text-transform:uppercase;letter-spacing:3px;font-size:12px;font-weight:bold}
+h1{font-size:clamp(36px,6vw,68px);line-height:1.02;margin:15px 0}h1 span{color:#258fff}
+.hero p{color:var(--muted);line-height:1.7;max-width:520px}
+.hero img{width:100%;border-radius:18px;object-fit:cover;aspect-ratio:16/10;border:1px solid #ffffff20;box-shadow:0 20px 60px #0008}
+.btn{display:inline-block;margin-top:14px;background:var(--blue);color:white;padding:13px 20px;border-radius:8px;text-decoration:none;font-weight:bold}
+main{max-width:1200px;margin:auto;padding:20px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;flex-wrap:wrap}
+h2{font-size:30px;margin:12px 0}.section-head p{color:var(--muted)}
+.searchbar{display:flex;gap:10px;margin:22px 0;flex-wrap:wrap}
+input,select{background:#101722;border:1px solid #29374a;color:white;border-radius:9px;padding:14px;font-size:15px}
+input{flex:1;min-width:210px}select{min-width:135px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.filter{border:1px solid #26364a;background:#101722;color:#cbd6e4;padding:9px 14px;border-radius:30px;cursor:pointer}
+.filter.active,.filter:hover{background:#168bff;color:#fff;border-color:#168bff}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:linear-gradient(145deg,#141e2b,#0c1119);border:1px solid #ffffff12;border-radius:15px;overflow:hidden;transition:.25s}
+.card:hover{transform:translateY(-5px);border-color:#168bff88;box-shadow:0 15px 35px #0006}
+.card img{width:100%;height:190px;object-fit:cover;background:#101722}
+.card-content{padding:17px}.category{font-size:11px;color:#49a4ff;text-transform:uppercase;letter-spacing:1.5px}
+.card h3{margin:8px 0;font-size:21px}.card p{color:var(--muted);font-size:13px;line-height:1.5}
+.details{display:inline-block;margin-top:8px;color:#5bb0ff;text-decoration:none;font-size:13px}
+.empty{display:none;color:#b7c4d4;text-align:center;padding:35px}
+footer{text-align:center;padding:35px 20px;color:#718196;border-top:1px solid #ffffff12;margin-top:40px;font-size:13px}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:20}
+@media(max-width:850px){.hero{grid-template-columns:1fr;padding-top:40px}.grid{grid-template-columns:repeat(2,1fr)}nav{order:3;flex-basis:100%}}
+@media(max-width:550px){.grid{grid-template-columns:1fr}.card img{height:210px}.nav{gap:12px}nav{gap:12px}.hero{padding-top:30px}}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<header><div class="nav">
+<div class="logo">BMW <span>UNIVERSE</span></div>
+<nav>
+<a href="#home">Bosh sahifa</a><a href="#models">Modellar</a><a href="#models" data-nav="M">M Series</a><a href="#models" data-nav="X">X Series</a><a href="#models" data-nav="i">Elektr BMW</a>
+</nav>
+</div></header>
+<section class="hero" id="home">
+<div><div class="tag">Sheer Driving Pleasure</div>
+<h1>BMW dunyosiga<br><span>xush kelibsiz.</span></h1>
+<p>BMW avtomobillarining turli avlodlari, sport modellari, SUV va elektr seriyalarini bitta premium katalogda kashf eting.</p>
+<a class="btn" href="#models">Modellarni ko‘rish ↓</a></div>
+<img src="https://images.unsplash.com/photo-1555215695-3004980ad954?auto=format&fit=crop&w=1200&q=85" alt="BMW premium avtomobil" onerror="this.style.display='none'">
+</section>
+<main id="models">
+<div class="section-head"><div><div class="tag">BMW model gallery</div><h2>Barcha modellar</h2><p>Qidir, turini tanla va o‘zingga yoqqan BMW’ni top.</p></div></div>
+<div class="searchbar"><input id="search" type="search" placeholder="🔎 BMW modelini qidirish (masalan, M5 F90)"><select id="category"><option value="all">Barcha seriyalar</option><option value="M">M Series</option><option value="X">X Series</option><option value="i">Elektr BMW</option><option value="Series">Series</option><option value="Classic">Classic</option></select></div>
+<div class="filters">
+<button class="filter active" data-filter="all">Barchasi</button><button class="filter" data-filter="M">M Series</button><button class="filter" data-filter="X">X Series</button><button class="filter" data-filter="i">Elektr</button><button class="filter" data-filter="Series">Series</button><button class="filter" data-filter="Classic">Classic</button>
+</div>
+<div class="grid" id="grid"></div><div class="empty" id="empty">Bu qidiruv bo‘yicha model topilmadi. Boshqa nom yozib ko‘ring.</div>
+</main>
+<footer>BMW UNIVERSE · Fan-made model gallery · BMW brendi o‘z egalariga tegishli</footer>
+<script>
+const cars=[
+["BMW M2","M","Kompakt sport kupe","https://images.unsplash.com/photo-1556189250-72ba954cfc2b?auto=format&fit=crop&w=900&q=80"],
+["BMW M3","M","Sport sedan · M Performance","https://images.unsplash.com/photo-1555215695-3004980ad954?auto=format&fit=crop&w=900&q=80"],
+["BMW M4","M","Sport kupe va kabriolet","https://images.unsplash.com/photo-1617531653332-bd46c24f2068?auto=format&fit=crop&w=900&q=80"],
+["BMW M5 F90","M","Yuqori unumdorlikdagi biznes sedan","https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=900&q=80"],
+["BMW M8","M","Hashamatli sport grand coupe","https://images.unsplash.com/photo-1504260855698-7f7f7f?auto=format&fit=crop&w=900&q=80"],
+["BMW X1","X","Kompakt premium SUV","https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=900&q=80"],
+["BMW X3","X","Universal premium SUV","https://images.unsplash.com/photo-1519689680058-324335c77eba?auto=format&fit=crop&w=900&q=80"],
+["BMW X5","X","Sport va oilaviy SUV","https://images.unsplash.com/photo-1519583272095-6433cada2f5?auto=format&fit=crop&w=900&q=80"],
+["BMW X6","X","Kupe uslubidagi SUV","https://images.unsplash.com/photo-1519689680058-324335c77eba?auto=format&fit=crop&w=900&q=80"],
+["BMW X7","X","Katta hashamatli SUV","https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=900&q=80"],
+["BMW i4","i","To‘liq elektr gran coupe","https://images.unsplash.com/photo-1593941707882-a5bba14938c7?auto=format&fit=crop&w=900&q=80"],
+["BMW i5","i","Elektr biznes sedan","https://images.unsplash.com/photo-1593941707882-a5bba14938c7?auto=format&fit=crop&w=900&q=80"],
+["BMW i7","i","Elektr flagman sedan","https://images.unsplash.com/photo-1593941707882-a5bba14938c7?auto=format&fit=crop&w=900&q=80"],
+["BMW iX","i","Elektr premium SUV","https://images.unsplash.com/photo-1593941707882-a5bba14938c7?auto=format&fit=crop&w=900&q=80"],
+["BMW 3 Series","Series","Sport sedan klassikasi","https://images.unsplash.com/photo-1555215695-3004980ad954?auto=format&fit=crop&w=900&q=80"],
+["BMW 5 Series","Series","Biznes klass sedan","https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=900&q=80"],
+["BMW 7 Series","Series","Flagman hashamatli sedan","https://images.unsplash.com/photo-1504260855698-7f7f7f?auto=format&fit=crop&w=900&q=80"],
+["BMW 8 Series","Series","Grand tourer","https://images.unsplash.com/photo-1617531653332-bd46c24f2068?auto=format&fit=crop&w=900&q=80"],
+["BMW E30","Classic","Klassik 3 Series avlodi","https://images.unsplash.com/photo-1555215695-3004980ad954?auto=format&fit=crop&w=900&q=80"],
+["BMW E39 M5","Classic","Afsonaviy M sedan","https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=900&q=80"]
+];
+const grid=document.getElementById('grid'),search=document.getElementById('search'),category=document.getElementById('category'),empty=document.getElementById('empty');
+let active='all';
+function render(){let q=search.value.toLowerCase().trim();let list=cars.filter(c=>(active==='all'||c[1]===active)&&(category.value==='all'||c[1]===category.value)&&(c[0]+' '+c[1]+' '+c[2]).toLowerCase().includes(q));
+grid.innerHTML=list.map(c=>`<article class="card"><img src="${c[3]}" alt="${c[0]}" loading="lazy" onerror="this.src='https://placehold.co/900x500/101722/ffffff?text=BMW+Gallery'"><div class="card-content"><div class="category">${c[1]} Series</div><h3>${c[0]}</h3><p>${c[2]}</p><a class="details" href="https://www.bmw.com/" target="_blank" rel="noopener">Model haqida ↗</a></div></article>`).join('');
+empty.style.display=list.length?'none':'block';}
+search.addEventListener('input',render);category.addEventListener('change',render);
+document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{active=b.dataset.filter;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));render()}));
+document.querySelectorAll('[data-nav]').forEach(a=>a.addEventListener('click',()=>{active=a.dataset.nav;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x.dataset.filter===active));render()}));
+render();
+// Falling snow canvas animation
+const canvas=document.getElementById('snow'),ctx=canvas.getContext('2d');let flakes=[];
+function resize(){canvas.width=innerWidth;canvas.height=innerHeight;flakes=Array.from({length:Math.min(130,Math.floor(innerWidth/7))},()=>({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*2.2+.5,s:Math.random()*1.3+.5,w:Math.random()*1.2-.6}))}
+function snow(){ctx.clearRect(0,0,canvas.width,canvas.height);ctx.fillStyle='rgba(255,255,255,.78)';flakes.forEach(f=>{ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();f.y+=f.s;f.x+=f.w;if(f.y>canvas.height){f.y=-5;f.x=Math.random()*canvas.width}if(f.x<0)f.x=canvas.width;if(f.x>canvas.width)f.x=0});requestAnimationFrame(snow)}
+addEventListener('resize',resize);resize();snow();
+</script>
+</body>
+</html>
